@@ -1,0 +1,64 @@
+/* Café Tiendita — paleta café */
+:root {
+    --cafe-oscuro: #3e2723;
+    --cafe: #6d4c41;
+    --caramelo: #d4a373;
+    --crema: #f8f5f2;
+    --texto: #2b2b2b;
+    --verde: #2e7d32;
+    --rojo: #c62828;
+}
+
+* { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { margin: 0; background: var(--crema); color: var(--texto); }
+
+header { background: var(--cafe-oscuro); color: white; padding: 1.2rem 1rem; text-align: center; }
+header h1 { margin: 0; }
+header p { margin: 0.3rem 0 0; color: var(--caramelo); }
+
+.contenedor { max-width: 1150px; margin: 1.5rem auto; padding: 0 1rem; display: flex; flex-direction: column; gap: 1.2rem; }
+
+.kpis-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.kpi-card, .card { background: white; padding: 1.2rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
+.kpi-card { border-left: 4px solid var(--cafe); }
+.kpi-card span { color: #6b6b6b; font-size: 0.9rem; }
+.kpi-card h2 { margin: 0.4rem 0 0; font-size: 1.5rem; }
+.nota { margin: 0; color: #6b6b6b; font-size: 0.9rem; }
+
+.graficas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.graficas-grid .ancho { grid-column: 1 / -1; }
+.card h3 { margin-top: 0; }
+.grafica { position: relative; height: 280px; }
+
+.corte { display: grid; grid-template-columns: 1fr auto auto; gap: 1.2rem; align-items: center; border-left: 4px solid var(--caramelo); }
+.contadores { display: flex; gap: 1.5rem; }
+.contadores div { display: flex; flex-direction: column; }
+.contadores span { font-size: 0.8rem; color: #6b6b6b; }
+.contadores strong { font-size: 1.4rem; }
+
+.inventario-grid { display: grid; grid-template-columns: 280px 1fr; gap: 1.2rem; }
+.tabla-scroll { overflow-x: auto; }
+.pandas-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.2rem; }
+.pandas-grid h4 { margin-top: 0; }
+
+form { display: flex; flex-direction: column; gap: 0.7rem; }
+input, button { padding: 0.6rem; border-radius: 5px; border: 1px solid #ccc; }
+input.cantidad { width: 4.5rem; }
+button { cursor: pointer; border: none; color: white; font-weight: bold; }
+button:disabled { background: #bdbdbd; cursor: not-allowed; }
+.btn-primario { background: var(--cafe-oscuro); }
+.btn-comprar { background: var(--verde); margin-right: 4px; }
+.btn-eliminar { background: var(--rojo); }
+.agotado { color: var(--rojo); font-weight: bold; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.55rem; border-bottom: 1px solid #eee; text-align: left; }
+
+.aviso { position: fixed; bottom: 1.2rem; right: 1.2rem; background: var(--verde); color: white; padding: 0.8rem 1.1rem; border-radius: 6px; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.aviso.visible { opacity: 1; }
+.aviso.error { background: var(--rojo); }
+
+@media (max-width: 800px) {
+    .kpis-grid { grid-template-columns: 1fr 1fr; }
+    .graficas-grid, .inventario-grid, .pandas-grid, .corte { grid-template-columns: 1fr; }
+}

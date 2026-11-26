@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Café Tiendita | Tienda 24/7</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <!-- Chart.js: dibuja las gráficas en etiquetas <canvas> -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>☕ Café Tiendita</h1>
+        <p>Tienda 24/7 · Big Data con Polars, Parquet y Corte de Caja</p>
+    </header>
+
+    <main class="contenedor">
+        <!-- Tarjetas KPI (Polars sobre ventas.parquet + ventas.csv) -->
+        <section class="kpis-grid">
+            <div class="kpi-card"><span>Ingresos totales</span><h2 id="kpi-ingresos">$0.00</h2></div>
+            <div class="kpi-card"><span>Transacciones</span><h2 id="kpi-transacciones">0</h2></div>
+            <div class="kpi-card"><span>Ticket promedio</span><h2 id="kpi-ticket">$0.00</h2></div>
+            <div class="kpi-card"><span>Producto estrella</span><h2 id="kpi-estrella">-</h2></div>
+        </section>
+        <p class="nota" id="nota-polars">Polars procesó las ventas en — ms</p>
+
+        <!-- Gráficas con Chart.js -->
+        <section class="graficas-grid">
+            <div class="card"><h3>Más vendidos (unidades)</h3><div class="grafica"><canvas id="graficaMasVendidos"></canvas></div></div>
+            <div class="card"><h3>Ingresos por categoría</h3><div class="grafica"><canvas id="graficaCategorias"></canvas></div></div>
+            <div class="card ancho"><h3>Ingresos por mes</h3><div class="grafica"><canvas id="graficaMeses"></canvas></div></div>
+        </section>
+
+        <!-- Corte de caja -->
+        <section class="card corte">
+            <div>
+                <h3>🧾 Corte de caja</h3>
+                <p class="nota" id="corte-info">Cargando…</p>
+            </div>
+            <div class="contadores">
+                <div><span>Turno actual (ventas.csv)</span><strong id="corte-csv">0</strong></div>
+                <div><span>Histórico (ventas.parquet)</span><strong id="corte-parquet">0</strong></div>
+            </div>
+            <button class="btn-primario" id="btn-corte">Hacer corte ahora</button>
+        </section>
+
+        <!-- Inventario -->
+        <section class="inventario-grid">
+            <div class="card">
+                <h3>➕ Nuevo producto</h3>
+                <form id="form-producto">
+                    <input type="text" id="nombre" placeholder="Nombre" required>
+                    <input type="text" id="categoria" placeholder="Categoría" required>
+                    <input type="number" id="precio" step="0.5" min="0.5" placeholder="Precio ($)" required>
+                    <input type="number" id="stock" min="0" placeholder="Stock inicial" required>
+                    <button type="submit" class="btn-primario">Agregar producto</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>📦 Inventario</h3>
+                <div class="tabla-scroll">
+                    <table>
+                        <thead>
+                            <tr><th>ID</th><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Cantidad</th><th>Acciones</th></tr>
+                        </thead>
+                        <tbody id="tabla-productos"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Análisis de inventario con Pandas -->
+        <section class="card">
+            <h3>🐼 Análisis de inventario (Pandas)</h3>
+            <p class="nota" id="pandas-total">Valor del inventario: $0.00</p>
+            <div class="pandas-grid">
+                <table>
+                    <thead><tr><th>Categoría</th><th>Productos</th><th>Piezas</th><th>Valor</th></tr></thead>
+                    <tbody id="tabla-pandas"></tbody>
+                </table>
+                <div>
+                    <h4>Stock bajo (menos de 10)</h4>
+                    <ul id="lista-stock-bajo"></ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="aviso" class="aviso"></div>
+    <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,2 +1,8 @@
 __pycache__/
 .DS_Store
+.venv/
+venv/
+# El histórico se genera con: python generar_parquet.py
+ventas.parquet
+ventas.parquet.tmp
+salidas_pandas/

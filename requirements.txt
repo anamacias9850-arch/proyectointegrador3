@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+pandas
+polars
+numpy
+apscheduler
+pyarrow
