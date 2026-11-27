@@ -2,6 +2,8 @@
 
 **Proyecto 4 · Programación IV.** Continuación del Proyecto 3 (*Café & Código*): la misma tienda de café con inventario, compras y dashboard, ahora con **1,500,000 ventas históricas** en Parquet, consultas con **Polars** y un **corte de caja automático** con **APScheduler**.
 
+Identidad visual inspirada en Hogwarts: tipografías Cinzel y EB Garamond (Google Fonts) y la paleta de las cuatro casas (escarlata y oro, verde, azul y amarillo) sobre fondo pergamino.
+
 **Autora:** Ana Elena Macías Amezcua
 
 ## Qué hace
@@ -62,18 +64,18 @@ pip install -r requirements.txt
 python generar_parquet.py
 
 # 5. Levantar el servidor
-uvicorn main:app --reload
+python -m uvicorn main:app --reload
 ```
 
-Abrir **http://127.0.0.1:8000** en el navegador. La documentación interactiva de la API está en http://127.0.0.1:8000/docs.
+Abrir **http://127.0.0.1:8000** en el navegador. Se usa `python -m uvicorn` para que corra con el Python del entorno virtual (evita el error `No module named 'polars'` si también tienes Anaconda). La documentación interactiva de la API está en http://127.0.0.1:8000/docs.
 
 Para el corte diario a las 23:59 en lugar de cada 2 minutos:
 
 ```bash
 # macOS/Linux
-MODO_CORTE=cron uvicorn main:app
+MODO_CORTE=cron python -m uvicorn main:app
 # Windows PowerShell
-$env:MODO_CORTE="cron"; uvicorn main:app
+$env:MODO_CORTE="cron"; python -m uvicorn main:app
 ```
 
 Para correr los ejercicios de Pandas: `python ejercicios_pandas.py`
@@ -97,7 +99,7 @@ Para correr los ejercicios de Pandas: `python ejercicios_pandas.py`
 ## Demostración de 1 minuto
 
 1. `python generar_parquet.py` → 1,500,000 ventas en ~1 segundo (5.7 MB).
-2. `uvicorn main:app --reload` y abrir http://127.0.0.1:8000. Debajo de los KPIs aparece cuánto tardó Polars (~25 ms).
+2. `python -m uvicorn main:app --reload` y abrir http://127.0.0.1:8000. Debajo de los KPIs aparece cuánto tardó Polars (~25 ms).
 3. Comprar un producto: **Transacciones** sube exactamente 1 y **Turno actual (ventas.csv)** también sube 1.
 4. Presionar **Hacer corte ahora** (o esperar 2 minutos): el CSV queda en 0, el Parquet aumenta y el total de transacciones no cambia.
 
