@@ -2,7 +2,7 @@
 // El cliente habla con la API usando fetch() y redibuja todo sin recargar la página.
 
 const API_URL = "";  // misma dirección que el servidor (http://127.0.0.1:8000)
-const COLORES = ["#6d4c41", "#d4a373", "#8d6e63", "#a1887f", "#3e2723", "#bcaaa4"];
+const COLORES = ["#740001", "#1a472a", "#0e1a40", "#ecb939", "#5d5d5d", "#946b2d"]; // colores de las 4 casas
 
 // Una variable por gráfica para poder destruirla antes de volver a dibujarla
 let chartMasVendidos = null;
@@ -133,7 +133,7 @@ async function cargarGraficas() {
         type: "bar",
         data: {
             labels: masVendidos.map(d => d.producto),
-            datasets: [{ label: "Unidades", data: masVendidos.map(d => d.unidades), backgroundColor: "#6d4c41" }],
+            datasets: [{ label: "Unidades", data: masVendidos.map(d => d.unidades), backgroundColor: "#740001" }],
         },
         options: {
             maintainAspectRatio: false,
@@ -170,8 +170,8 @@ async function cargarGraficas() {
             datasets: [{
                 label: "Ingresos ($)",
                 data: meses.map(d => d.ingresos),
-                borderColor: "#d4a373",
-                backgroundColor: "rgba(212,163,115,0.15)",
+                borderColor: "#d3a625",
+                backgroundColor: "rgba(211,166,37,0.15)",
                 fill: true,
                 tension: 0.25,
             }],
